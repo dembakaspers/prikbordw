@@ -9,7 +9,7 @@
 <body>
 
     <?php require_once 'resources/views/components/header.php'; ?>
-    
+
     <div class="container home">
 
         <p>Berichten:</p>
@@ -24,7 +24,14 @@
 
         <ul>
             <!-- Schrijf hier een foreach die door $berichten loopt -->
+
             <li>Hier komt een lijst met berichten.</li>
+            <a href="berichten/edit.php?id=1">Berichttitel</a>.
+            <?php
+            foreach ($berichten as $bericht) {
+                echo "<li>" . $bericht['title'] . "</li>";
+            }
+            ?>
         </ul>
 
     </div>

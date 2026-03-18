@@ -16,7 +16,7 @@ if($action == "edit")
 
     //1. Haal de verbinding erbij
     //...
-
+require_once __DIR__ . '/../../../config/conn.php';
     //2. Schrijf query met placeholders
     $query = "UPDATE berichten SET title = :title, content = :content WHERE id = :id";
     
