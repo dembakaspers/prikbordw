@@ -8,34 +8,31 @@
 
 <body>
 
-    <?php require_once 'resources/views/components/header.php'; ?>
+<?php require_once 'resources/views/components/header.php'; ?>
 
-    <div class="container home">
+<div class="container home">
 
-        <p>Berichten:</p>
+    <p>Berichten:</p>
 
-        <?php
-        require_once 'config/conn.php';
-        $query = "SELECT * FROM berichten";
-        $statement = $conn->prepare($query);
-        $statement->execute();
-        $berichten = $statement->fetchAll(PDO::FETCH_ASSOC);
-        ?>
+    <?php
+    require_once 'config/conn.php';
+    $query = "SELECT * FROM berichten";
+    $statement = $conn->prepare($query);
+    $statement->execute();
+    $berichten = $statement->fetchAll(PDO::FETCH_ASSOC);
+    ?>
 
-        <ul>
-            <!-- Schrijf hier een foreach die door $berichten loopt -->
+    <ul>
+        <?php foreach ($berichten as $bericht): ?>
+            <li>
+                <a href="berichten/edit.php?id=<?php echo $bericht['id']; ?>">
+                    <?php echo $bericht['title']; ?>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
 
-            <li>Hier komt een lijst met berichten.</li>
-            <a href="berichten/edit.php?id=1">Berichttitel</a>.
-            <?php
-            foreach ($berichten as $bericht) {
-                echo "<li>" . $bericht['title'] . "</li>";
-            }
-            ?>
-        </ul>
-
-    </div>
+</div>
 
 </body>
-
 </html>

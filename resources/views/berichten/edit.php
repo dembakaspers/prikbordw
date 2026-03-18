@@ -8,40 +8,38 @@
 
 <body>
 
-    <?php require_once '../resources/views/components/header.php'; ?>
+<?php require_once '../resources/views/components/header.php'; ?>
 
-    <div class="container">
-        <h1>Aanpassen bericht</h1>
+<div class="container">
+    <h1>Aanpassen bericht</h1>
 
-        <?php
-        //Haal id uit de URL
-        $id = $_GET['id'];
+    <?php
+    $id = $_GET['id'];
 
-        //Voer query uit
-        require_once '../config/conn.php';
-        $query = "SELECT * FROM berichten WHERE id = :id";
-        //(maak het 5-stappenplan nog af)
+    require_once '../config/conn.php';
 
-        ?>
+    $query = "SELECT * FROM berichten WHERE id = :id";
+    $statement = $conn->prepare($query);
+    $statement->execute([':id' => $id]);
+    $bericht = $statement->fetch(PDO::FETCH_ASSOC);
+    ?>
 
-        <!-- Formulier voor edit: -->
-        <form action="..." method="POST">
-            <input type="hidden" name="action" value="edit">
-            <input type="hidden" name="id" value="<?php echo $id; ?>">
-            
-            <!-- Voeg hier de andere velden toe -->
-                
-        </form>
+    <!-- EDIT -->
+    <form action="process.php" method="POST">
+        <input type="hidden" name="action" value="edit">
+        <input type="hidden" name="id" value="<?php echo $id; ?>">
 
-        <!-- Formulier voor delete: -->
-        <form action="..." method="POST">
-            <input type="hidden" name="action" value="...">
-            <!-- Voeg hier nog een veld toe -->
-            <input type="submit" value="Verwijder bericht">
-        </form>
+        <input type="text" name="title" value="<?php echo $bericht['title']; ?>">
+        <br><br>
 
-    </div>  
+        <textarea name="content"><?php echo $bericht['content']; ?></textarea>
+        <br><br>
+
+        <input type="submit" value="Opslaan">
+    </form>
+
+
+</div>
 
 </body>
-
 </html>
